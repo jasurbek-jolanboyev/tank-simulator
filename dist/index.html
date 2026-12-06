@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tank Simulyatori</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #eef3f7;
+        --dim: #b7c6d4;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #cfe0ee;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #scene { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+
+      .panel {
+        position: fixed;
+        pointer-events: none;
+        text-shadow: 0 1px 10px rgba(8, 18, 28, 0.55);
+      }
+
+      .title {
+        top: 18px;
+        left: 20px;
+        font-size: 13px;
+        letter-spacing: 0.24em;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .title span {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--dim);
+        font-weight: 500;
+      }
+
+      .hint {
+        bottom: 16px;
+        left: 20px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: rgba(238, 243, 247, 0.85);
+        line-height: 1.9;
+      }
+      .hint kbd {
+        display: inline-block;
+        min-width: 18px;
+        padding: 1px 6px;
+        margin: 0 2px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        background: rgba(20, 32, 42, 0.35);
+        font: inherit;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .crosshair {
+        left: 50%;
+        top: 50%;
+        width: 26px;
+        height: 26px;
+        margin: -13px 0 0 -13px;
+        opacity: 0.85;
+      }
+      .crosshair i {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+      }
+      .crosshair i:nth-child(1) { left: 12px; top: 0; width: 2px; height: 8px; }
+      .crosshair i:nth-child(2) { left: 12px; bottom: 0; width: 2px; height: 8px; }
+      .crosshair i:nth-child(3) { top: 12px; left: 0; height: 2px; width: 8px; }
+      .crosshair i:nth-child(4) { top: 12px; right: 0; height: 2px; width: 8px; }
+
+      .reload {
+        right: 22px;
+        bottom: 22px;
+        width: 150px;
+        text-align: right;
+      }
+      .reload .label {
+        font-size: 9px;
+        letter-spacing: 0.22em;
+        color: var(--dim);
+        margin-bottom: 7px;
+      }
+      .reload .bar {
+        height: 4px;
+        border-radius: 3px;
+        background: rgba(12, 22, 32, 0.4);
+        overflow: hidden;
+      }
+      .reload .bar i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        border-radius: 3px;
+        background: #e8d8a2;
+        transition: background 0.2s;
+      }
+      .reload.ready .bar i { background: #bfe6b0; }
+
+      .lock {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 55%, rgba(10, 18, 24, 0.18), rgba(8, 14, 20, 0.62));
+        transition: opacity 0.35s ease, visibility 0.35s;
+      }
+      .lock.hidden { opacity: 0; visibility: hidden; }
+      .lock-card {
+        text-align: center;
+        padding: 26px 34px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        background: rgba(12, 20, 26, 0.45);
+        backdrop-filter: blur(6px);
+      }
+      .lock-title {
+        font-size: 15px;
+        letter-spacing: 0.32em;
+        font-weight: 600;
+      }
+      .lock-card p {
+        margin: 10px 0 18px;
+        font-size: 11.5px;
+        line-height: 1.9;
+        color: var(--dim);
+      }
+      .lock-cta {
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        color: #dbe6ee;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-top: 12px;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-CgxGrICn.js"></script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+
+    <div class="panel crosshair"><i></i><i></i><i></i><i></i></div>
+
+    <div class="panel reload ready" id="reload">
+      <div class="label">O'Q QAYTA YUKLASH</div>
+      <div class="bar"><i id="reload-fill"></i></div>
+    </div>
+
+    <div class="lock" id="lock"></div>
+
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<environmentDocument xmlns="http://sketchup.com/schemas/sketchup/1.0/environment" xmlns:env="http://sketchup.com/schemas/sketchup/1.0/environment" xmlns:r="http://sketchup.google.com/schemas/1.0/references" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://sketchup.com/schemas/sketchup/1.0/environment http://sketchup.com/schemas/sketchup/1.0/environment.xsd">
+  <env:environment name="Farm 2K IBL" description="" ibl_enabled="1" rotation_angle="0" skybox_enabled="1" skybox_gain="1" reflection_gain="1" shadow_light_enabled="0" shadow_light_positionX="0.59666669" shadow_light_positionY="0.14666665" ibl_filename="IBL_ENV_13_2k.hdr">
+    <ibl_image id="1" path="IBL_ENV_13_2k_1.hdr" file_name="IBL_ENV_13_2k.hdr"/>
+  </env:environment>
+</environmentDocument>
