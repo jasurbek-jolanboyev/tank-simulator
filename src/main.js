@@ -6,6 +6,7 @@ import { createBorder } from './border.js';
 import { createGarrison } from './garrison.js';
 import { createBTR } from './btr.js';
 import { createQalqon, createS400 } from './assetVehicles.js';
+import { createT64 } from './t64.js';
 
 /* ================================================================== *
  *  Renderer va sahna
@@ -578,6 +579,14 @@ scene.add(t14Model.group);
 const btrModel = createBTR();
 scene.add(btrModel.group);
 
+/* --- T-64B (copytank papkasidan) — T-14 dagi kabi antidron modullari bilan --- */
+const t64Model = createT64();
+const t64Vehicle = t64Model.group;
+t64Vehicle.position.set(-110, terrainHeight(-110, -60), -60);
+t64Vehicle.rotation.y = 0.6;
+t64Vehicle.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+scene.add(t64Vehicle);
+
 /* --- assets rasmlaridan qo'shilgan harbiy texnikalar --- */
 /*  assets/car.png — QALQON zirhli antidron mashinasi (4x4)
     assets/Gemini_..._yb0 — S-400 TEL (8x8, 4 konteyner)            */
@@ -620,6 +629,14 @@ const vehicles = [
     state: makeVehicleState(-18, 46),
   },
   {
+    id: 't64',
+    name: 'T-64B / Oplot-M',
+    role: 'Asosiy jangovar tank (copytank)',
+    weapon: '125 mm 2A46M',
+    model: t64Model,
+    state: makeVehicleState(-110, -60, 0.6),
+  },
+  {
     id: 'qalqon',
     name: 'QALQON',
     role: "Yengil zirhli avtomobil (4x4), 12.7 mm",
@@ -658,6 +675,7 @@ const units = [...vehicles, ...towerUnits];
 // ro'yxat kartochkalari uchun internetdan yuklangan haqiqiy fotosuratlar
 const unitImageMap = {
   t14: '/assets/cards/t14.jpg',
+  t64: '/assets/cards/t14.jpg',
   btr: '/assets/cards/btr.jpg',
   qalqon: '/assets/cards/qalqon.jpg',
   s400: '/assets/cards/s400.jpg',
@@ -822,6 +840,11 @@ qalqonVehicle.add(qalqonFlag);
 const s400Flag = createFlag({ scale: 0.5, yaw: Math.PI - 0.2, tiltX: -0.08 });
 s400Flag.position.set(4.55, 3.12, 0.95);
 s400Vehicle.add(s400Flag);
+
+// T-64B: minora orqa qismida bayroq
+const t64Flag = createFlag({ scale: 0.9 });
+t64Flag.position.set(-0.8, 0.5, -1.6);
+t64Model.turret.add(t64Flag);
 
 /* ---------------- aylanuvchi radar (minora chap orqa burchagi) ---------------- */
 
@@ -1510,6 +1533,13 @@ let pickIndex = 0;
 
 /* --- kartochka ikonkalari (rasm o'rniga chiziqli siluet) --- */
 const UNIT_ICONS = {
+  t64: [
+    '<rect x="12" y="40" width="96" height="13" rx="6.5"/>',
+    '<circle cx="27" cy="46.5" r="3.4"/><circle cx="43" cy="46.5" r="3.4"/><circle cx="59" cy="46.5" r="3.4"/><circle cx="75" cy="46.5" r="3.4"/><circle cx="91" cy="46.5" r="3.4"/>',
+    '<path d="M24 40v-6l6-6h60l6 6v6"/>',
+    '<path d="M44 28l4-8h26l4 8"/>',
+    '<path d="M78 22h30"/>',
+  ].join(''),
   t14: [
     '<rect x="12" y="40" width="96" height="13" rx="6.5"/>',
     '<circle cx="27" cy="46.5" r="3.4"/><circle cx="43" cy="46.5" r="3.4"/><circle cx="59" cy="46.5" r="3.4"/><circle cx="75" cy="46.5" r="3.4"/><circle cx="91" cy="46.5" r="3.4"/>',
@@ -1828,6 +1858,7 @@ function playShot() {
 const WEAPON = {
   // 125 mm silliq stvol: sekin qayta yuklash, kuchli to'lqin
   t14: { reload: 2.4, shake: 0.85, sparks: 22, smoke: 16, power: 1 },
+  t64: { reload: 2.2, shake: 0.8, sparks: 20, smoke: 14, power: 0.95 },
   // 30 mm avtomatik to'p: tez, o'rtacha
   btr: { reload: 0.42, shake: 0.45, sparks: 13, smoke: 8, power: 0.7 },
   // 12.7 mm pulemyot: juda tez, kichik chaqnash
